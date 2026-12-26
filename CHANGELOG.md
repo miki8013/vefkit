@@ -35,6 +35,8 @@ release notes can credit its author.
 - `vefkit archive` on Windows checks the approved commands in
   `.claude/settings.json` and `.claude/settings.local.json`. The two paths were
   compared with different separators, so the check was skipped there.
+- On Windows, a secret URL such as a webhook that is part of a file path is
+  masked in error messages. Its slashes were turned, so it was not recognised.
 
 ### Security
 
