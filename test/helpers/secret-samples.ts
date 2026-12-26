@@ -96,13 +96,13 @@ export const RULE_SAMPLES: Record<string, RuleSamples> = {
     match: ["sk_" + "live_" + rep(MIXED, 24)],
     noMatch: ["sk_" + "test_" + rep(MIXED, 24), "sk_" + "live_" + rep(MIXED, 12), UUID],
   },
+  "cloudflare-token": {
+    match: ["cfk_" + rep(MIXED, 40), "cfut_" + rep(MIXED, 40), "cfat_" + rep(MIXED, 40)],
+    noMatch: ["cfut_" + rep(MIXED, 39), "xcfut_" + rep(MIXED, 40), UUID],
+  },
   "npm-token": {
     match: ["npm" + "_" + rep(MIXED, 36)],
     noMatch: ["npm" + "_" + rep(MIXED, 35), "pypi-" + rep(MIXED, 36), UUID],
-  },
-  "digitalocean-token": {
-    match: ["dop_v1_" + rep("0a1b2c3d4e5f6789", 64), "doo_v1_" + rep("0a1b2c3d4e5f6789", 64), "dor_v1_" + rep("0a1b2c3d4e5f6789", 64)],
-    noMatch: ["dop_v1_" + rep("0a1b2c3d4e5f6789", 63), "dox_v1_" + rep("0a1b2c3d4e5f6789", 64), rep("0a1b2c3d4e5f6789", 64)],
   },
   "twilio-key": {
     match: ["S" + "K" + rep("a1b2c3d4e5f6", 32)],
@@ -157,6 +157,18 @@ export const RULE_SAMPLES: Record<string, RuleSamples> = {
       `gsk_${rep(MIXED, 39)}`,
       `gsk_client_config`,
     ],
+  },
+  "grafana-token": {
+    match: ["glsa" + "_" + rep(MIXED, 32) + "_" + "0a1b2c3d"],
+    noMatch: [
+      "glsa" + "_" + rep(MIXED, 31) + "_" + "0a1b2c3d",
+      "glsa" + "_" + rep(MIXED, 32) + "_" + "0a1b2c",
+      UUID,
+    ],
+  },
+  "digitalocean-token": {
+    match: ["dop_v1_" + rep("0a1b2c3d4e5f6789", 64), "doo_v1_" + rep("0a1b2c3d4e5f6789", 64), "dor_v1_" + rep("0a1b2c3d4e5f6789", 64)],
+    noMatch: ["dop_v1_" + rep("0a1b2c3d4e5f6789", 63), "dox_v1_" + rep("0a1b2c3d4e5f6789", 64), rep("0a1b2c3d4e5f6789", 64)],
   },
   "curl-user-password": {
     match: ["curl -u " + "admin:" + rep(MIXED, 18) + " https://api.internal/v1/jobs"],
