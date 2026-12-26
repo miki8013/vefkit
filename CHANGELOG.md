@@ -28,6 +28,10 @@ release notes can credit its author.
   files on disk. The plain git hook in the README is now that one line; the old
   one missed a secret that was staged and then removed only from the file.
   By @mehmetalikaner in #235.
+- `vefkit lint` checks the hooks in `.claude/settings.json`: a misspelled event
+  or type, a wrong or missing field (`settings/hook-schema`), and a script that
+  does not exist (`settings/hook-command-not-found`).
+  By @mehmetalikaner in #242.
 - A mistyped long option gets a hint, as a mistyped command already does:
   `vefkit scan --exlude=x .` prints `Did you mean "--exclude"?` before the
   usage text. The exit code stays 2. By @viftode4 in #229.
